@@ -18,8 +18,8 @@ public class Slingshot : MonoBehaviour
     public float pullRate = 2f;
     // How fast a projectile should go if fired at max pull strength
     public float fireStrength = 25f;
-    // Projectile prefab
-    public GameObject projectilePrefab;
+
+    public ObjectPool projectilePool;
 
     void Awake() => animator = GetComponent<Animator>();
 
@@ -43,8 +43,8 @@ public class Slingshot : MonoBehaviour
     {
         if (animator) animator.SetTrigger("Release");
 
-        
-        GameObject instance = Instantiate(projectilePrefab);
+
+        GameObject instance = projectilePool.GetInstance();
         
         Vector3 position = transform.position;
         Quaternion rotation = transform.rotation;
