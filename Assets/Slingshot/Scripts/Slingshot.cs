@@ -18,8 +18,8 @@ public class Slingshot : MonoBehaviour
     public float pullRate = 2f;
     // How fast a projectile should go if fired at max pull strength
     public float fireStrength = 25f;
-
-    public ObjectPool projectilePool;
+    // Projectile prefab
+    public GameObject projectilePrefab;
 
     void Awake() => animator = GetComponent<Animator>();
 
@@ -43,8 +43,8 @@ public class Slingshot : MonoBehaviour
     {
         if (animator) animator.SetTrigger("Release");
 
-
-        GameObject instance = projectilePool.GetInstance();
+        
+        GameObject instance = Instantiate(projectilePrefab);
         
         Vector3 position = transform.position;
         Quaternion rotation = transform.rotation;
@@ -69,7 +69,16 @@ public class Slingshot : MonoBehaviour
 
     void OnHit(GameObject hitObject)
     {
-        
+        Debug.Log($"Hit {hitObject.name}");
+        if (hitObject.TryGetComponent<IHit> (out var hit))
+        {
+            Debug.Log("Hit a hit interface");
+            hit.Hit(gameObject);
+        }
+        else
+        {
+            Debug.Log("Did not hit a hit interface");
+        }
     }
 
     void Update()
