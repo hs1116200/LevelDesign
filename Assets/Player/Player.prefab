@@ -458,6 +458,10 @@ PrefabInstance:
       propertyPath: projectilePool
       value: 
       objectReference: {fileID: 7886688807988525134}
+    - target: {fileID: 6639351383443131411, guid: 2f7d9fa3ceed80444a03e679385f60ec, type: 3}
+      propertyPath: projectilePrefab
+      value: 
+      objectReference: {fileID: 5919795123508857868, guid: 027af6ee14754cd4e834a852040122a5, type: 3}
     - target: {fileID: 8090778056226590234, guid: 2f7d9fa3ceed80444a03e679385f60ec, type: 3}
       propertyPath: m_Layer
       value: 1

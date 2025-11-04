@@ -1,0 +1,41 @@
+using UnityEngine;
+using UnityEditor;
+
+[CustomEditor(typeof(PropPlacer))]
+public class PropPlacerEditor : Editor
+{
+    public void OnSceneGUI()
+    {
+        Tools.current = Tool.None;
+        HandleUtility.AddDefaultControl(0);
+
+        // Get a world coordinate ray from the mouse position
+        Ray ray = HandleUtility.GUIPointToWorldRay(Event.current.mousePosition);
+
+        // Raycast All returns all hits in a continuous direction
+        RaycastHit[] hits = Physics.RaycastAll(ray);
+
+        // Iterate through each hit and find the first one
+        // that belongs to a GameObject other than the prop
+        foreach (RaycastHit hit in hits)
+        {
+            if (hit.collider.gameObject != (target as PropPlacer).gameObject)
+            {
+                (target as PropPlacer).transform.position = hit.point;
+                break;
+            }
+        }
+
+        if (Event.current.type == EventType.MouseDown && Event.current.button == 0)
+        {
+            GameObject newInstance = Instantiate((target as PropPlacer).gameObject);
+            DestroyImmediate(newInstance.GetComponent<PropPlacer>());
+        }
+
+    }
+
+}
+public class PropPlacer : MonoBehaviour
+{
+    
+}

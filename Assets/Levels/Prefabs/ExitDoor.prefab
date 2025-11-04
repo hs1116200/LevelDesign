@@ -119,7 +119,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 100ffb7ed6cbc11479ac591e88e4596a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  loadSceneIndex: 1
+  loadSceneIndex: 0
 --- !u!114 &4656060905192866219
 MonoBehaviour:
   m_ObjectHideFlags: 0
