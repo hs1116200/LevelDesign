@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 0
-    path: Assets/Scenes/PropPlacer.unity
+    path: Assets/Scenes/ArenaDecorated.unity
     guid: c9c67c8956d291e4c9deda6e4fe8eeff
   - enabled: 1
     path: Assets/Scenes/Corridor.unity

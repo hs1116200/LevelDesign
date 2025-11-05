@@ -4,6 +4,7 @@ using UnityEditor;
 [CustomEditor(typeof(PropPlacer))]
 public class PropPlacerEditor : Editor
 {
+    
     public void OnSceneGUI()
     {
         Tools.current = Tool.None;
@@ -24,12 +25,24 @@ public class PropPlacerEditor : Editor
                 (target as PropPlacer).transform.position = hit.point;
                 break;
             }
-        }
 
-        if (Event.current.type == EventType.MouseDown && Event.current.button == 0)
-        {
-            GameObject newInstance = Instantiate((target as PropPlacer).gameObject);
-            DestroyImmediate(newInstance.GetComponent<PropPlacer>());
+            if (Event.current.type == EventType.ScrollWheel)
+            {
+                Debug.Log("Mouse Wheel Event");
+                Event.current.Use();
+
+                float yawDelta = Event.current.delta.y * 5f;
+                Vector3 eulerRotation = (target as PropPlacer).transform.rotation.eulerAngles;
+                eulerRotation.y += yawDelta;
+
+                (target as PropPlacer).transform.rotation = Quaternion.Euler(eulerRotation);
+            }
+
+            if (Event.current.type == EventType.MouseDown && Event.current.button == 0)
+            {
+                GameObject newInstance = Instantiate((target as PropPlacer).gameObject);
+                DestroyImmediate(newInstance.GetComponent<PropPlacer>());
+            }
         }
 
     }
