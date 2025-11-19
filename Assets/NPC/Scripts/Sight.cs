@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEditor; // Will have to remove when building this project.
 
 public class Sight : MonoBehaviour
 {
@@ -21,12 +20,5 @@ public class Sight : MonoBehaviour
             else return false;
         }
         return true;
-    }
-
-    void OnDrawGizmos()
-    {
-        // Will have to remove when you build this project
-        Handles.Label(transform.position, CanSeeTarget().ToString());
-
     }
 }
