@@ -6,15 +6,15 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/CorridorDecorated.unity
+    path: Assets/Levels/Scenes/CorridorDecorated.unity
     guid: 3894545848ad28e41bd6594a8863dcf0
   - enabled: 1
-    path: Assets/Scenes/ArenaDecorated.unity
+    path: Assets/Levels/Scenes/ArenaDecorated.unity
     guid: c9c67c8956d291e4c9deda6e4fe8eeff
   - enabled: 0
-    path: Assets/Scenes/Corridor.unity
+    path: Assets/Levels/Scenes/Corridor.unity
     guid: 31b833cbd1f0cc046b8fb79a3b669107
   - enabled: 0
-    path: Assets/Scenes/Arena.unity
+    path: Assets/Levels/Scenes/Arena.unity
     guid: a3ef0f1b790783847935cdb0f209a8df
   m_configObjects: {}

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 public class NPC : MonoBehaviour, IHit
 {
@@ -11,6 +12,7 @@ public class NPC : MonoBehaviour, IHit
     public float rotationRate = 180f;// Rate at which NPC rotates towards target
     public UnityEvent OnTagPlayer = new UnityEvent();
     Animator animator;
+    Scene scene;
 
     void Awake()
     {
@@ -40,7 +42,9 @@ public class NPC : MonoBehaviour, IHit
     {
         if (collision.gameObject == target)
         {
-            Debug.Log("Collided with target");
+            //Debug.Log("Collided with target");
+            scene = SceneManager.GetActiveScene();
+            SceneManager.LoadScene(scene.buildIndex);
             OnTagPlayer.Invoke();
 
             if (collision.gameObject.TryGetComponent<IHit>(out var hit))
